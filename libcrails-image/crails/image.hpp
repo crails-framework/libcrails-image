@@ -2,37 +2,44 @@
 # define CRAILS_IMAGE_HPP
 
 # include <crails/attachment.hpp>
-# include <utility>
 # include <cstddef>
+# include <utility>
 
 namespace Crails
 {
-  class BasicImage : public Attachment
+  namespace Image
   {
-  public:
-    enum Option
+    class Basic : public Attachment
     {
-      NoOption = 0,
-      PreserveAspectRatio
+    public:
+      enum Option
+      {
+        NoOption = 0,
+        PreserveAspectRatio
+      };
+
+      Basic()
+      {
+      }
+
+      Basic(const std::string& uid) : Attachment(uid)
+      {
+      }
+
+      virtual unsigned short get_default_image_quality() const
+      {
+        return 85;
+      }
+
+      bool strip_metadata() const;
+
+      std::pair<std::size_t, std::size_t> size() const;
+      Basic resized(unsigned int x, unsigned int y, int options = NoOption);
+      Basic cropped(unsigned int max_x, unsigned int max_y, int options = NoOption);
     };
+  }
 
-    BasicImage()
-    {
-    }
-
-    BasicImage(const std::string& uid) : Attachment(uid)
-    {
-    }
-
-    virtual unsigned short get_default_image_quality() const
-    {
-      return 85;
-    }
-
-    std::pair<std::size_t, std::size_t> size() const;
-    BasicImage resized(unsigned int x, unsigned int y, int options = NoOption);
-    BasicImage cropped(unsigned int max_x, unsigned int max_y, int options = NoOption);
-  };
+  typedef Image::Basic BasicImage;
 }
 
 #endif
